@@ -5,6 +5,17 @@ import { format } from 'date-fns';
 // 集計のすべての判定（再生回数、スキップ率、一度だけ聴いたアーティスト）でこの値を使う。
 export const SKIP_THRESHOLD_MS = 30000;
 
+// 拡張ストリーミング履歴（Streaming_History_Audio_*.json）かどうかを、各項目の形で確かめる。
+// アカウントデータ（StreamingHistory_music_*.json など）は項目名が違うため、ここで弾く。
+export function isExtendedStreamingHistory(data: unknown): data is SpotifyHistoryItem[] {
+  if (!Array.isArray(data) || data.length === 0) return false;
+  return data.every((item) => {
+    if (typeof item !== 'object' || item === null) return false;
+    const r = item as Record<string, unknown>;
+    return typeof r.ts === 'string' && typeof r.ms_played === 'number' && 'master_metadata_track_name' in r;
+  });
+}
+
 export function processSpotifyData(data: SpotifyHistoryItem[]): StatsData {
   // Sort data chronologically to accurately track "first time" discoveries
   const sortedData = [...data].sort((a, b) => new Date(a.ts).getTime() - new Date(b.ts).getTime());
@@ -235,6 +246,7 @@ export function processSpotifyData(data: SpotifyHistoryItem[]): StatsData {
 
   return {
     totalMsPlayed,
+    musicMsPlayed: allArtists.reduce((sum, a) => sum + a.msPlayed, 0),
     totalHoursPlayed: Math.round(totalMsPlayed / (1000 * 60 * 60)),
     totalPlays,
     topArtistsByTime,

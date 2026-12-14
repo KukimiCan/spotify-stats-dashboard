@@ -26,6 +26,7 @@ export interface SpotifyHistoryItem {
 
 export interface StatsData {
   totalMsPlayed: number;
+  musicMsPlayed: number; // 音楽の再生時間（スキップを除く。ポッドキャストは含まない）
   totalHoursPlayed: number;
   totalPlays: number;
   topArtistsByTime: Array<{ name: string; msPlayed: number; count: number }>;
