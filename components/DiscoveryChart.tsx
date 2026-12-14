@@ -66,7 +66,7 @@ export function DiscoveryChart({ data, onViewDetails }: DiscoveryChartProps) {
               cursor={{ stroke: '#52525b', strokeWidth: 1 }}
               contentStyle={{ backgroundColor: '#18181b', borderColor: '#27272a', borderRadius: '8px', color: '#fff' }}
               itemStyle={{ color: '#a855f7' }}
-              formatter={(value: any) => [`${value} artists`, 'Discovered'] as any}
+              formatter={(value) => [`${value} artists`, "Discovered"]}
             />
             <Area 
               type="monotone" 

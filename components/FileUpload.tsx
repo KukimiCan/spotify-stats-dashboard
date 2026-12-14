@@ -35,7 +35,7 @@ export function FileUpload({ onDataLoaded }: FileUploadProps) {
         // Flatten array of arrays
         const combinedData = results.flat();
         onDataLoaded(combinedData);
-      }).catch(err => {
+      }).catch(() => {
         alert("Some files could not be parsed as valid JSON.");
       });
     },

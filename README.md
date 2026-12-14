@@ -1,36 +1,58 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Spotify Stats Dashboard
 
-## Getting Started
+Spotify の再生履歴（拡張ストリーミング履歴の JSON）を読み込み、聴取時間・よく聴いたアーティストや曲・新しく見つけたアーティストの推移などを可視化する Web アプリです。
 
-First, run the development server:
+データはすべてブラウザの中で処理されます。アップロードした履歴が外部のサーバーへ送られることはありません。読み込んだデータは IndexedDB（ブラウザ内の保存領域）に残るので、再読み込みしても消えません。「Start Over」で消去できます。
+
+## 主な機能
+
+- **統計カード**: 総聴取時間（または再生回数）、ユニークなアーティスト数・曲数、1 回しか聴いていないアーティスト、トップアーティスト
+- **月ごとの聴取時間**と**新しく見つけたアーティスト**の推移（一覧ログ付き）
+- **トップアーティスト・トップ曲**: 聴取時間順と再生回数順を切り替え。アーティストごとの曲別再生回数も表示
+- **アーティストの割合**（円グラフ）: 聴取時間と再生回数を切り替え
+- **よくスキップする曲**: 10 回以上再生したうち、スキップ率の高い曲
+- **Watch Race**: 上位のアーティスト・曲が日別・時間別にどう変化したかを、棒グラフのアニメーションで再生
+- **画像として保存**: ダッシュボード全体を PNG で書き出し
+
+## 使い方
+
+1. ブラウザで開き、点線の枠に Spotify の履歴 JSON を入れます（複数ファイルも可）。
+2. ダッシュボードが表示されます。
+3. 画像にしたいときは「Save as Image」、データを消すときは「Start Over」を押します。
+
+## データの取り方
+
+このアプリが受け付けるのは、Spotify の **拡張ストリーミング履歴（Extended streaming history）** の JSON です。
+
+1. Spotify のアカウントページで「プライバシー設定」を開きます。
+2. 「データのダウンロード」で **「拡張ストリーミング履歴」** にチェックを入れて申請します。
+   過去 1 年分だけの「アカウントデータ」とは別のものです。全期間の履歴が含まれるのはこちらです。
+3. 届いた ZIP を解凍し、中の `Streaming_History_Audio_*.json` を読み込みます。
+
+ファイルの中身は、1 件ごとに `ts`（時刻）、`ms_played`（再生ミリ秒）、`master_metadata_track_name`、`master_metadata_album_artist_name`、`skipped` などを持つ配列です。ポッドキャストやオーディオブックの項目は、曲の集計からは外れます。
+
+> 注意: アカウントデータ（`StreamingHistory_music_*.json` など）は形式が異なり、現在は対応していません。読み込むと数値が `NaN` になります。
+
+## 技術
+
+- Next.js 16（App Router、静的書き出し `output: 'export'`）
+- React 19 / TypeScript
+- Tailwind CSS 4
+- Recharts 3（グラフ）
+- date-fns（日時の集計）
+- idb-keyval（IndexedDB への保存）
+- html-to-image（画像の書き出し）
+- lucide-react（アイコン）
+
+データの集計ロジックは `lib/spotify.ts`、型は `lib/types.ts`、画面は `components/` にあります。
+
+## 開発
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev     # http://localhost:3000
+npm run build   # 静的書き出し（out/）
+npm run lint
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+個人の再生履歴は含めていません。動作確認には、同じ形式の架空のデータを使ってください。

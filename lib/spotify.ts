@@ -59,7 +59,7 @@ export function processSpotifyData(data: SpotifyHistoryItem[]): StatsData {
         dayKey = format(d, "yyyy-MM-dd");
         hourKey = format(d, "yyyy-MM-dd HH");
       }
-    } catch(e) {}
+    } catch {}
 
     const isSkipped = item.skipped || item.ms_played < 30000;
 
@@ -96,7 +96,7 @@ export function processSpotifyData(data: SpotifyHistoryItem[]): StatsData {
             if (!discoveryMap[monthKey]) discoveryMap[monthKey] = [];
             discoveryMap[monthKey].push(artist);
           }
-        } catch(e) { }
+        } catch { }
       }
 
       // Skip metrics
@@ -147,7 +147,7 @@ export function processSpotifyData(data: SpotifyHistoryItem[]): StatsData {
         
         timeOfDayMap[period] += item.ms_played;
       }
-    } catch(e) { /* ignore invalid dates */ }
+    } catch { /* ignore invalid dates */ }
 
     // Platform usage
     let platform = item.platform || "Unknown";
