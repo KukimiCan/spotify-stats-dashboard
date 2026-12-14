@@ -1,6 +1,10 @@
 import { SpotifyHistoryItem, StatsData, RacingFrame } from './types';
 import { format } from 'date-fns';
 
+// Spotify が「再生」として数える基準。これより短い再生はスキップとして扱う。
+// 集計のすべての判定（再生回数、スキップ率、一度だけ聴いたアーティスト）でこの値を使う。
+export const SKIP_THRESHOLD_MS = 30000;
+
 export function processSpotifyData(data: SpotifyHistoryItem[]): StatsData {
   // Sort data chronologically to accurately track "first time" discoveries
   const sortedData = [...data].sort((a, b) => new Date(a.ts).getTime() - new Date(b.ts).getTime());
@@ -61,7 +65,7 @@ export function processSpotifyData(data: SpotifyHistoryItem[]): StatsData {
       }
     } catch {}
 
-    const isSkipped = item.skipped || item.ms_played < 30000;
+    const isSkipped = item.skipped || item.ms_played < SKIP_THRESHOLD_MS;
 
     // Daily snapshots
     if (dayKey && currentMonthForRacing && dayKey !== currentMonthForRacing) {
@@ -104,7 +108,7 @@ export function processSpotifyData(data: SpotifyHistoryItem[]): StatsData {
         skipMap[trackKey] = { name: track, artist: artist, plays: 0, skips: 0, uri: item.spotify_track_uri };
       }
       skipMap[trackKey].plays += 1;
-      if (item.skipped || item.ms_played < 10000) {
+      if (item.skipped || item.ms_played < SKIP_THRESHOLD_MS) {
         skipMap[trackKey].skips += 1;
       }
 
