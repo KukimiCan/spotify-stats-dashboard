@@ -1,14 +1,22 @@
 "use client";
 
 import { UploadCloud } from 'lucide-react';
-import { useCallback } from 'react';
+import { useCallback, useState } from 'react';
+import { AlertCircle } from 'lucide-react';
 import { SpotifyHistoryItem } from '@/lib/types';
+import { isExtendedStreamingHistory } from '@/lib/spotify';
 
 interface FileUploadProps {
   onDataLoaded: (data: SpotifyHistoryItem[]) => void;
 }
 
+const UNSUPPORTED_MESSAGE =
+  'このファイルは読み込めません。拡張ストリーミング履歴（Streaming_History_Audio_*.json）を選んでください。アカウントデータ（StreamingHistory_music_*.json など）は未対応です。取り方は下の説明を見てください。';
+const PARSE_ERROR_MESSAGE = 'ファイルを JSON として読めませんでした。拡張ストリーミング履歴のファイルか確かめてください。';
+
 export function FileUpload({ onDataLoaded }: FileUploadProps) {
+  const [error, setError] = useState<string | null>(null);
+
   const handleFileUpload = useCallback(
     (event: React.ChangeEvent<HTMLInputElement>) => {
       const files = event.target.files;
@@ -34,9 +42,14 @@ export function FileUpload({ onDataLoaded }: FileUploadProps) {
       Promise.all(filePromises).then((results) => {
         // Flatten array of arrays
         const combinedData = results.flat();
+        if (!isExtendedStreamingHistory(combinedData)) {
+          setError(UNSUPPORTED_MESSAGE);
+          return;
+        }
+        setError(null);
         onDataLoaded(combinedData);
       }).catch(() => {
-        alert("一部のファイルを JSON として読めませんでした。");
+        setError(PARSE_ERROR_MESSAGE);
       });
     },
     [onDataLoaded]
@@ -56,8 +69,14 @@ export function FileUpload({ onDataLoaded }: FileUploadProps) {
       </div>
       <h3 className="text-xl font-semibold text-white mb-2">Spotify のデータをアップロード</h3>
       <p className="text-zinc-400 max-w-md">
-        1 つ以上の <code className="bg-zinc-800 px-1 py-0.5 rounded text-zinc-300">StreamingHistory.json</code> ファイルを選んでください。データはすべてブラウザ内で処理されます。
+        1 つ以上の <code className="bg-zinc-800 px-1 py-0.5 rounded text-zinc-300">Streaming_History_Audio_*.json</code> ファイルを選んでください。データはすべてブラウザ内で処理されます。
       </p>
+      {error && (
+        <p role="alert" className="mt-6 flex items-start gap-2 max-w-md text-left text-sm text-red-300 bg-red-950/40 border border-red-900/50 rounded-lg p-3 relative z-10" style={{ wordBreak: "keep-all" }}>
+          <AlertCircle className="w-4 h-4 mt-0.5 shrink-0 text-red-400" />
+          <span>{error}</span>
+        </p>
+      )}
     </div>
   );
 }
