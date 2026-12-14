@@ -166,10 +166,10 @@ export function Dashboard() {
             Based on {stats.totalHoursPlayed.toLocaleString()} total hours of listening
           </p>
         </div>
-        <div className="flex items-center gap-3" data-html2canvas-ignore="true">
+        <div className="flex flex-wrap items-center gap-2 md:gap-3" data-html2canvas-ignore="true">
           <button 
             onClick={() => setRaceModalOpen(true)}
-            className="text-sm bg-purple-600 hover:bg-purple-500 text-white font-semibold px-4 py-2 rounded-full transition-colors flex items-center gap-2 shadow-lg shadow-purple-500/20"
+            className="text-sm whitespace-nowrap bg-purple-600 hover:bg-purple-500 text-white font-semibold px-4 py-2 rounded-full transition-colors flex items-center gap-2 shadow-lg shadow-purple-500/20"
           >
             <PlaySquare className="w-4 h-4" />
             Watch Race
@@ -177,7 +177,7 @@ export function Dashboard() {
           <button 
             onClick={handleDownloadImage}
             disabled={isExporting}
-            className="text-sm bg-green-500 hover:bg-green-400 disabled:opacity-50 disabled:cursor-wait text-black font-semibold px-4 py-2 rounded-full transition-colors flex items-center gap-2 shadow-lg shadow-green-500/20"
+            className="text-sm whitespace-nowrap bg-green-500 hover:bg-green-400 disabled:opacity-50 disabled:cursor-wait text-black font-semibold px-4 py-2 rounded-full transition-colors flex items-center gap-2 shadow-lg shadow-green-500/20"
           >
             {isExporting ? <Loader2 className="w-4 h-4 animate-spin" /> : <Download className="w-4 h-4" />}
             {isExporting ? "Saving..." : "Save as Image"}
@@ -189,7 +189,7 @@ export function Dashboard() {
               } catch (e) { console.error("Failed to clear IndexedDB", e); }
               setStats(null);
             }}
-            className="text-sm bg-zinc-800 hover:bg-zinc-700 text-white px-6 py-2 rounded-full transition-colors flex items-center gap-2"
+            className="text-sm whitespace-nowrap bg-zinc-800 hover:bg-zinc-700 text-white px-6 py-2 rounded-full transition-colors flex items-center gap-2"
           >
             Start Over
           </button>
