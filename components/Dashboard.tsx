@@ -112,7 +112,7 @@ export function Dashboard() {
     return (
       <div className="min-h-[50vh] flex flex-col items-center justify-center text-zinc-400">
         <Loader2 className="w-12 h-12 text-green-500 animate-spin mb-4" />
-        <p className="text-lg">Crunching your music data...</p>
+        <p className="text-lg">データを集計しています...</p>
       </div>
     );
   }
@@ -121,9 +121,9 @@ export function Dashboard() {
     return (
       <div className="max-w-2xl mx-auto py-20">
         <div className="text-center mb-10">
-          <h1 className="text-4xl font-bold text-white mb-4">Spotify Data Visualizer</h1>
+          <h1 className="text-4xl font-bold text-white mb-4">Spotify データビジュアライザー</h1>
           <p className="text-zinc-400 text-lg">
-            Upload your Spotify Extended Streaming History (JSON) to generate your true listening stats.
+            拡張ストリーミング履歴（JSON）をアップロードすると、実際の聴取統計を表示します。
           </p>
         </div>
         <FileUpload onDataLoaded={handleDataLoaded} />
@@ -161,26 +161,26 @@ export function Dashboard() {
     <div className="space-y-6 animate-in fade-in duration-500 relative bg-[#0a0a0a] p-6 md:p-10 rounded-3xl border border-zinc-900 shadow-2xl" id="dashboard-capture">
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
-          <h1 className="text-4xl font-bold text-white mb-1">Your Listening Dashboard</h1>
+          <h1 className="text-4xl font-bold text-white mb-1">あなたの再生ダッシュボード</h1>
           <p className="text-zinc-400 text-sm">
-            Based on {stats.totalHoursPlayed.toLocaleString()} total hours of listening
+            総聴取時間 {stats.totalHoursPlayed.toLocaleString()} 時間をもとに表示
           </p>
         </div>
-        <div className="flex items-center gap-3" data-html2canvas-ignore="true">
+        <div className="flex flex-wrap items-center gap-2 md:gap-3" data-html2canvas-ignore="true">
           <button 
             onClick={() => setRaceModalOpen(true)}
-            className="text-sm bg-purple-600 hover:bg-purple-500 text-white font-semibold px-4 py-2 rounded-full transition-colors flex items-center gap-2 shadow-lg shadow-purple-500/20"
+            className="shrink-0 whitespace-nowrap text-sm bg-purple-600 hover:bg-purple-500 text-white font-semibold px-4 py-2 rounded-full transition-colors flex items-center gap-2 shadow-lg shadow-purple-500/20"
           >
             <PlaySquare className="w-4 h-4" />
-            Watch Race
+            レースを見る
           </button>
           <button 
             onClick={handleDownloadImage}
             disabled={isExporting}
-            className="text-sm bg-green-500 hover:bg-green-400 disabled:opacity-50 disabled:cursor-wait text-black font-semibold px-4 py-2 rounded-full transition-colors flex items-center gap-2 shadow-lg shadow-green-500/20"
+            className="shrink-0 whitespace-nowrap text-sm bg-green-500 hover:bg-green-400 disabled:opacity-50 disabled:cursor-wait text-black font-semibold px-4 py-2 rounded-full transition-colors flex items-center gap-2 shadow-lg shadow-green-500/20"
           >
             {isExporting ? <Loader2 className="w-4 h-4 animate-spin" /> : <Download className="w-4 h-4" />}
-            {isExporting ? "Saving..." : "Save as Image"}
+            {isExporting ? "保存中..." : "画像として保存"}
           </button>
           <button 
             onClick={async () => {
@@ -189,9 +189,9 @@ export function Dashboard() {
               } catch (e) { console.error("Failed to clear IndexedDB", e); }
               setStats(null);
             }}
-            className="text-sm bg-zinc-800 hover:bg-zinc-700 text-white px-6 py-2 rounded-full transition-colors flex items-center gap-2"
+            className="shrink-0 whitespace-nowrap text-sm bg-zinc-800 hover:bg-zinc-700 text-white px-6 py-2 rounded-full transition-colors flex items-center gap-2"
           >
-            Start Over
+            最初からやり直す
           </button>
         </div>
       </div>
@@ -200,61 +200,61 @@ export function Dashboard() {
         {/* Top: Stats Cards */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
           <StatCard 
-            title="Total Listening"
+            title="総聴取時間"
             value={totalListeningMode === 'time' ? `${stats.totalHoursPlayed.toLocaleString()}h` : stats.totalPlays.toLocaleString()}
             icon={<Clock className="w-5 h-5" />}
-            description={totalListeningMode === 'time' ? "All time total including podcasts" : "Total tracks played"}
+            description={totalListeningMode === 'time' ? "ポッドキャストを含む全期間の合計" : "再生した曲数"}
             headerAction={
               <div className="flex bg-zinc-950 rounded-lg p-0.5 border border-zinc-800 shadow-inner w-fit">
                 <button 
                   onClick={(e) => { e.stopPropagation(); setTotalListeningMode('plays'); }}
                   className={`px-2 py-0.5 rounded-md text-[10px] font-bold transition-all ${totalListeningMode === 'plays' ? 'bg-zinc-800 text-green-400 shadow-sm' : 'text-zinc-500 hover:text-zinc-300'}`}
                 >
-                  Plays
+                  回数
                 </button>
                 <button 
                   onClick={(e) => { e.stopPropagation(); setTotalListeningMode('time'); }}
                   className={`px-2 py-0.5 rounded-md text-[10px] font-bold transition-all ${totalListeningMode === 'time' ? 'bg-zinc-800 text-purple-400 shadow-sm' : 'text-zinc-500 hover:text-zinc-300'}`}
                 >
-                  Time
+                  時間
                 </button>
               </div>
             }
           />
           <StatCard 
-            title="Unique Library" 
+            title="ユニークなライブラリ" 
             value={uniqueStatsMode === 'artists' ? stats.uniqueArtistsCount.toLocaleString() : stats.uniqueTracksCount.toLocaleString()}
             icon={uniqueStatsMode === 'artists' ? <Disc className="w-5 h-5" /> : <Music className="w-5 h-5" />}
-            description={uniqueStatsMode === 'artists' ? "Total unique artists" : "Total unique songs"}
+            description={uniqueStatsMode === 'artists' ? "ユニークなアーティスト数" : "ユニークな曲数"}
             headerAction={
               <div className="flex bg-zinc-950 rounded-lg p-0.5 border border-zinc-800 shadow-inner w-fit">
                 <button 
                   onClick={(e) => { e.stopPropagation(); setUniqueStatsMode('artists'); }}
                   className={`px-2 py-0.5 rounded-md text-[10px] font-bold transition-all ${uniqueStatsMode === 'artists' ? 'bg-zinc-800 text-purple-400 shadow-sm' : 'text-zinc-500 hover:text-zinc-300'}`}
                 >
-                  Artists
+                  アーティスト
                 </button>
                 <button 
                   onClick={(e) => { e.stopPropagation(); setUniqueStatsMode('tracks'); }}
                   className={`px-2 py-0.5 rounded-md text-[10px] font-bold transition-all ${uniqueStatsMode === 'tracks' ? 'bg-zinc-800 text-green-400 shadow-sm' : 'text-zinc-500 hover:text-zinc-300'}`}
                 >
-                  Tracks
+                  曲
                 </button>
               </div>
             }
           />
           <StatCard 
-            title="One-Hit Wonders" 
+            title="一度だけ聴いたアーティスト" 
             value={stats.oneHitWondersCount.toLocaleString()}
             icon={<Ghost className="w-5 h-5" />}
-            description="Click to view ->"
+            description="クリックで一覧を表示"
             onClick={() => setActiveModal('oneHitWonders')}
           />
           <StatCard 
-            title="Top Artist" 
-            value={stats.topArtistsByTime[0]?.name || "N/A"}
+            title="トップアーティスト" 
+            value={stats.topArtistsByTime[0]?.name || "該当なし"}
             icon={<Mic2 className="w-5 h-5" />}
-            description={`${formatHours(stats.topArtistsByTime[0]?.msPlayed || 0)} hours`}
+            description={`${formatHours(stats.topArtistsByTime[0]?.msPlayed || 0)} 時間`}
           />
         </div>
 
@@ -271,7 +271,7 @@ export function Dashboard() {
             {/* Bottom 3 Lists aligned Left */}
             <div className="grid grid-cols-1 xl:grid-cols-3 gap-4 mt-auto">
               <TopList 
-                title="Top Artists"
+                title="トップアーティスト"
                 icon={<Mic2 className="w-5 h-5" />}
                 defaultSort="time"
                 actionIcon={<BarChart2 className="w-4 h-4" />}
@@ -285,12 +285,12 @@ export function Dashboard() {
                 itemsByPlays={stats.topArtistsByPlays.slice(0, 50).map(a => ({
                   id: a.name,
                   title: a.name,
-                  value: `${a.count} plays`,
+                  value: `${a.count} 回`,
                   url: `https://open.spotify.com/search/${encodeURIComponent(a.name)}`
                 }))}
               />
               <TopList 
-                title="Top Tracks"
+                title="トップ曲"
                 icon={<PlayCircle className="w-5 h-5" />}
                 defaultSort="plays"
                 itemsByTime={stats.topTracksByTime.slice(0, 50).map(t => {
@@ -309,7 +309,7 @@ export function Dashboard() {
                      id: `${t.name}-${t.artist}`,
                      title: t.name,
                      subtitle: t.artist,
-                     value: `${t.count} plays`,
+                     value: `${t.count} 回`,
                      url: trackId ? `https://open.spotify.com/track/${trackId}` : `https://open.spotify.com/search/${encodeURIComponent(t.name + " " + t.artist)}`
                    };
                 })}
@@ -328,9 +328,9 @@ export function Dashboard() {
       <Modal 
         isOpen={activeModal === 'artists'} 
         onClose={() => setActiveModal(null)} 
-        title="All Discovered Artists"
+        title="見つけたアーティスト一覧"
       >
-        <p className="text-zinc-400 mb-6 text-sm">Every single artist you&apos;ve ever listened to, sorted by play time.</p>
+        <p className="text-zinc-400 mb-6 text-sm">これまで聴いたアーティストを、再生時間の順に並べています。</p>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           {stats.allArtists.map((artist, i) => (
             <div key={`${artist.name}-${i}`} className="flex justify-between items-center p-3 bg-zinc-800/50 rounded-lg border border-zinc-700/30">
@@ -357,9 +357,9 @@ export function Dashboard() {
       <Modal 
         isOpen={activeModal === 'oneHitWonders'} 
         onClose={() => setActiveModal(null)} 
-        title="Your One-Hit Wonders"
+        title="一度だけ聴いたアーティスト"
       >
-        <p className="text-zinc-400 mb-6 text-sm">Artists you&apos;ve listened to for at least 30 seconds, but exactly one time. True exploration!</p>
+        <p className="text-zinc-400 mb-6 text-sm">30 秒以上聴いたのに、一度しか聴いていないアーティストです。</p>
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
           {stats.oneHitWonders.map((artist, i) => (
             <div key={`${artist.name}-${i}`} className="flex items-center p-3 bg-zinc-800/50 rounded-lg border border-zinc-700/50">
@@ -384,11 +384,11 @@ export function Dashboard() {
           setShowDiscoveryLog(false);
           setExpandedMonth(null);
         }} 
-        title={expandedMonth ? `Discoveries in ${expandedMonth}` : "Artist Discovery Timeline"}
+        title={expandedMonth ? `${expandedMonth} に見つけたアーティスト` : "新しいアーティストの年表"}
       >
         {!expandedMonth ? (
           <>
-            <p className="text-zinc-400 mb-6 text-sm">Select a month to see who you discovered.</p>
+            <p className="text-zinc-400 mb-6 text-sm">月を選ぶと、その月に見つけたアーティストが分かります。</p>
             <div className="flex flex-col gap-2">
               {stats.discoveryByMonth.filter(m => m.newArtists > 0).map((monthData) => (
                 <button
@@ -401,7 +401,7 @@ export function Dashboard() {
                     <span className="font-bold text-zinc-200">{monthData.month}</span>
                   </div>
                   <div className="flex items-center gap-3">
-                    <span className="text-zinc-400 text-sm">{monthData.newArtists} artists</span>
+                    <span className="text-zinc-400 text-sm">{monthData.newArtists} 組</span>
                     <ChevronDown className="w-4 h-4 text-zinc-500 -rotate-90" />
                   </div>
                 </button>
@@ -415,7 +415,7 @@ export function Dashboard() {
               className="text-zinc-400 hover:text-white mb-6 flex items-center gap-2 transition-colors text-sm"
             >
               <ChevronDown className="w-4 h-4 rotate-90" />
-              Back to Timeline
+              年表に戻る
             </button>
             
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -444,16 +444,16 @@ export function Dashboard() {
           setSelectedArtistForChart(null);
           setArtistChartSortOrder('desc');
         }}
-        title={`${selectedArtistForChart} - Track Stats`}
+        title={`${selectedArtistForChart} - 曲ごとの再生回数`}
       >
         <div className="flex justify-between items-center mb-6">
-          <p className="text-zinc-400 text-sm">Play counts for individual tracks</p>
+          <p className="text-zinc-400 text-sm">曲ごとの再生回数です</p>
           <button 
             onClick={() => setArtistChartSortOrder(prev => prev === 'desc' ? 'asc' : 'desc')}
             className="flex items-center gap-2 text-xs bg-zinc-800 hover:bg-zinc-700 text-zinc-300 px-3 py-1.5 rounded-md transition-colors"
           >
             <ArrowDownUp className="w-3 h-3" />
-            {artistChartSortOrder === 'desc' ? 'Most Played' : 'Least Played'}
+            {artistChartSortOrder === 'desc' ? '再生が多い順' : '再生が少ない順'}
           </button>
         </div>
         <div className="flex flex-col gap-2 max-h-[60vh] overflow-y-auto pr-2 custom-scrollbar">
@@ -475,13 +475,13 @@ export function Dashboard() {
                     </div>
                   </div>
                   <div className="relative z-10 text-green-400 font-mono text-xs ml-4 shrink-0 font-bold bg-zinc-900/50 px-2 py-1 rounded">
-                    {track.count} plays
+                    {track.count} 回
                   </div>
                 </div>
               );
             })
           ) : (
-            <p className="text-zinc-500 text-sm text-center py-8">No track data available.</p>
+            <p className="text-zinc-500 text-sm text-center py-8">曲のデータがありません。</p>
           )}
         </div>
       </Modal>
@@ -489,7 +489,7 @@ export function Dashboard() {
       <Modal
         isOpen={raceModalOpen}
         onClose={() => setRaceModalOpen(false)}
-        title="Time-Lapse Racing"
+        title="再生ランキングの推移"
       >
         <div className="flex flex-col gap-4">
           <div className="flex flex-wrap justify-center gap-4">
@@ -498,13 +498,13 @@ export function Dashboard() {
                 onClick={() => setRaceType('tracks')}
                 className={`px-6 py-1.5 rounded-md text-sm font-bold transition-all ${raceType === 'tracks' ? 'bg-zinc-800 text-green-400 shadow-sm' : 'text-zinc-500 hover:text-zinc-300'}`}
               >
-                Top Tracks
+                トップ曲
               </button>
               <button 
                 onClick={() => setRaceType('artists')}
                 className={`px-6 py-1.5 rounded-md text-sm font-bold transition-all ${raceType === 'artists' ? 'bg-zinc-800 text-purple-400 shadow-sm' : 'text-zinc-500 hover:text-zinc-300'}`}
               >
-                Top Artists
+                トップアーティスト
               </button>
             </div>
 
@@ -513,13 +513,13 @@ export function Dashboard() {
                 onClick={() => setRaceGranularity('daily')}
                 className={`px-6 py-1.5 rounded-md text-sm font-bold transition-all ${raceGranularity === 'daily' ? 'bg-zinc-800 text-orange-400 shadow-sm' : 'text-zinc-500 hover:text-zinc-300'}`}
               >
-                Daily
+                日別
               </button>
               <button 
                 onClick={() => setRaceGranularity('hourly')}
                 className={`px-6 py-1.5 rounded-md text-sm font-bold transition-all ${raceGranularity === 'hourly' ? 'bg-zinc-800 text-blue-400 shadow-sm' : 'text-zinc-500 hover:text-zinc-300'}`}
               >
-                Hourly
+                時間別
               </button>
             </div>
           </div>

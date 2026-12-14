@@ -42,13 +42,13 @@ export function TopList({ title, icon, items, itemsByTime, itemsByPlays, default
               onClick={() => setSortBy('plays')}
               className={`px-3 py-1 rounded-md text-xs font-bold transition-all ${sortBy === 'plays' ? 'bg-zinc-800 text-green-400 shadow-sm' : 'text-zinc-500 hover:text-zinc-300'}`}
             >
-              Plays
+              回数
             </button>
             <button 
               onClick={() => setSortBy('time')}
               className={`px-3 py-1 rounded-md text-xs font-bold transition-all ${sortBy === 'time' ? 'bg-zinc-800 text-purple-400 shadow-sm' : 'text-zinc-500 hover:text-zinc-300'}`}
             >
-              Time
+              時間
             </button>
           </div>
         )}
@@ -90,7 +90,7 @@ export function TopList({ title, icon, items, itemsByTime, itemsByPlays, default
                       onItemAction(item);
                     }}
                     className="p-1.5 text-zinc-500 hover:text-green-400 hover:bg-zinc-800 rounded-md transition-colors opacity-60 hover:opacity-100"
-                    title={`View ${item.title} insights`}
+                    title={`${item.title} の内訳を見る`}
                   >
                     {actionIcon}
                   </button>
