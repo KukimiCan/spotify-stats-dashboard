@@ -67,9 +67,9 @@ export function FileUpload({ onDataLoaded }: FileUploadProps) {
       <div className="bg-green-500/10 p-4 rounded-full mb-4 group-hover:bg-green-500/20 transition-colors">
         <UploadCloud className="w-8 h-8 text-green-500" />
       </div>
-      <h3 className="text-xl font-semibold text-white mb-2">Upload your Spotify Data</h3>
+      <h3 className="text-xl font-semibold text-white mb-2">Spotify のデータをアップロード</h3>
       <p className="text-zinc-400 max-w-md">
-        Select one or more <code className="bg-zinc-800 px-1 py-0.5 rounded text-zinc-300">Streaming_History_Audio_*.json</code> files to generate your dashboard. All data is processed locally in your browser.
+        1 つ以上の <code className="bg-zinc-800 px-1 py-0.5 rounded text-zinc-300">Streaming_History_Audio_*.json</code> ファイルを選んでください。データはすべてブラウザ内で処理されます。
       </p>
       {error && (
         <p role="alert" className="mt-6 flex items-start gap-2 max-w-md text-left text-sm text-red-300 bg-red-950/40 border border-red-900/50 rounded-lg p-3 relative z-10" style={{ wordBreak: "keep-all" }}>

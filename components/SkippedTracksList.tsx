@@ -18,10 +18,10 @@ export function SkippedTracksList({ items }: SkippedTracksListProps) {
       <div className="flex justify-between items-start mb-2 shrink-0">
          <div className="flex items-center gap-2">
            <AlertTriangle className="w-5 h-5 text-red-500" />
-           <h3 className="text-red-400 font-semibold text-lg">Most Skipped Tracks</h3>
+           <h3 className="text-red-400 font-semibold text-lg">よくスキップする曲</h3>
          </div>
          <span className="text-xs text-zinc-500 max-w-[200px] text-right">
-           Songs you play but skip constantly (minimum 10 plays)
+           10 回以上再生した曲のうち、スキップ率の高い順
          </span>
       </div>
       
@@ -54,14 +54,14 @@ export function SkippedTracksList({ items }: SkippedTracksListProps) {
               </a>
             </div>
             <div className="text-right whitespace-nowrap">
-              <div className="text-red-400 font-medium">{Math.round(item.skipRatio * 100)}% skipped</div>
-              <div className="text-zinc-600 text-xs">{item.totalPlays} total plays</div>
+              <div className="text-red-400 font-medium">{Math.round(item.skipRatio * 100)}% スキップ</div>
+              <div className="text-zinc-600 text-xs">{item.totalPlays} 回再生</div>
             </div>
           </li>
         ))}
         {items.length === 0 && (
           <li className="text-zinc-500 text-sm text-center py-4">
-            No consistently skipped tracks found!
+            スキップが多い曲は見つかりませんでした
           </li>
         )}
       </ul>

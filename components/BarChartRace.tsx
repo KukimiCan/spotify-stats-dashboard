@@ -141,7 +141,7 @@ export function BarChartRace({ frames }: BarChartRaceProps) {
   }, [currentFrameIdx, isPlaying, manualSpeedMs, frames, prevValues, frameVolatilityScores]);
 
   if (!frames || frames.length === 0) {
-    return <div className="text-zinc-500 py-10 text-center">No race data available.</div>;
+    return <div className="text-zinc-500 py-10 text-center">レースのデータがありません。</div>;
   }
 
   const currentFrame = frames[currentFrameIdx] || frames[0];
@@ -163,13 +163,13 @@ export function BarChartRace({ frames }: BarChartRaceProps) {
           <h2 className="text-3xl font-bold font-mono text-white tracking-widest">
             {currentFrame.date.includes(' ') ? `${currentFrame.date}:00` : currentFrame.date}
           </h2>
-          <p className="text-zinc-500 text-sm">Top {numItems} by total plays</p>
+          <p className="text-zinc-500 text-sm">再生回数の上位 {numItems}</p>
         </div>
         <div className="flex items-center gap-2">
           <button 
             onClick={() => { setIsPlaying(false); setCurrentFrameIdx(prev => Math.max(prev - 1, stableStartIdx)); }} 
             className="p-2 bg-zinc-800 hover:bg-zinc-700 text-white rounded-full transition-colors"
-            title="Step back"
+            title="戻る"
           >
             <ChevronLeft className="w-5 h-5" />
           </button>
@@ -184,7 +184,7 @@ export function BarChartRace({ frames }: BarChartRaceProps) {
           <button 
             onClick={() => { setIsPlaying(false); setCurrentFrameIdx(prev => Math.min(prev + 1, frames.length - 1)); }} 
             className="p-2 bg-zinc-800 hover:bg-zinc-700 text-white rounded-full transition-colors"
-            title="Step forward"
+            title="進む"
           >
             <ChevronRight className="w-5 h-5" />
           </button>
@@ -201,7 +201,7 @@ export function BarChartRace({ frames }: BarChartRaceProps) {
               bg-zinc-900 border-zinc-700 text-white hover:border-zinc-500 transition-colors outline-none"
             style={manualSpeedMs === null ? { color: '#c084fc', borderColor: '#7e22ce' } : {}}
           >
-            <option value="auto">🤖 Auto</option>
+            <option value="auto">🤖 自動</option>
             <option value="600">0.5x</option>
             <option value="300">1x</option>
             <option value="150">2x</option>

@@ -26,14 +26,14 @@ export function DiscoveryChart({ data, onViewDetails }: DiscoveryChartProps) {
       <div className="flex justify-between items-center mb-6 relative z-10 text-white">
         <h3 className="font-semibold text-lg flex items-center gap-2">
           <Compass className="w-5 h-5 text-purple-500" />
-          New Artists Discovered
+          新しく見つけたアーティスト
         </h3>
         <button 
           onClick={onViewDetails}
           className="text-xs bg-green-500/10 hover:bg-green-500/20 border border-green-500/20 text-green-400 px-3 py-1 rounded-full transition-colors flex items-center gap-1.5"
         >
           <List className="w-3.5 h-3.5" />
-          View Log
+          一覧を見る
         </button>
       </div>
       <div className="flex-1 w-full relative z-10">
@@ -66,7 +66,7 @@ export function DiscoveryChart({ data, onViewDetails }: DiscoveryChartProps) {
               cursor={{ stroke: '#52525b', strokeWidth: 1 }}
               contentStyle={{ backgroundColor: '#18181b', borderColor: '#27272a', borderRadius: '8px', color: '#fff' }}
               itemStyle={{ color: '#a855f7' }}
-              formatter={(value) => [`${value} artists`, "Discovered"]}
+              formatter={(value) => [`${value} 組`, "見つけた"]}
             />
             <Area 
               type="monotone" 

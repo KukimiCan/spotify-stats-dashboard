@@ -23,7 +23,7 @@ export function HistoryChart({ data }: HistoryChartProps) {
 
   return (
     <div className="bg-zinc-900 border border-zinc-800 rounded-xl p-6 shadow-lg h-[220px] flex flex-col">
-      <h3 className="text-white font-semibold text-lg mb-6">Listening Time Over Time (Hours)</h3>
+      <h3 className="text-white font-semibold text-lg mb-6">聴取時間の推移（時間）</h3>
       <div className="flex-1 w-full relative">
         <ResponsiveContainer width="100%" height="100%">
           <AreaChart data={chartData} margin={{ top: 0, right: 0, left: -30, bottom: 0 }}>

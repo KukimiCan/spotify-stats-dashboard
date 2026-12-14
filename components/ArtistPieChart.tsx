@@ -32,7 +32,7 @@ export function ArtistPieChart({ artists, totalMs, totalPlays }: ArtistPieChartP
       name: a.name.length > 14 ? a.name.substring(0, 14) + '...' : a.name, 
       value: mode === 'time' ? a.msPlayed : a.count 
     })),
-    { name: 'Others', value: others }
+    { name: 'その他', value: others }
   ];
 
   // Extended beautiful color palette for Top 10
@@ -50,7 +50,7 @@ export function ArtistPieChart({ artists, totalMs, totalPlays }: ArtistPieChartP
     <div className="bg-zinc-900 border border-zinc-800 rounded-xl p-6 shadow-lg flex-1 min-h-[350px] flex flex-col w-full h-full">
       <h3 className="text-white font-semibold text-lg mb-2 flex items-center gap-2 shrink-0">
         <PieChartIcon className="w-5 h-5 text-pink-500" />
-        Artist Share ({mode === 'time' ? 'Time' : 'Plays'})
+        アーティストの割合（{mode === 'time' ? '時間' : '回数'}）
       </h3>
       <p className="text-xs text-zinc-500 mb-1" style={{ wordBreak: "keep-all" }}>
         {mode === 'time'
@@ -68,14 +68,14 @@ export function ArtistPieChart({ artists, totalMs, totalPlays }: ArtistPieChartP
                 onClick={() => setMode('plays')}
                 className={`flex-1 flex items-center justify-center pt-2 text-[9px] font-bold tracking-widest transition-all duration-300 ${mode === 'plays' ? 'bg-emerald-500 text-black shadow-[inset_0_0_10px_rgba(0,0,0,0.2)]' : 'bg-transparent text-zinc-400 hover:bg-zinc-800'}`}
               >
-                <div>PLAYS</div>
+                <div>回数</div>
               </button>
               <div className="h-[1px] w-full bg-zinc-700/50 z-10 shrink-0"></div>
               <button 
                 onClick={() => setMode('time')}
                 className={`flex-1 flex items-center justify-center pb-2 text-[9px] font-bold tracking-widest transition-all duration-300 ${mode === 'time' ? 'bg-purple-500 text-white shadow-[inset_0_0_10px_rgba(0,0,0,0.2)]' : 'bg-transparent text-zinc-400 hover:bg-zinc-800'}`}
               >
-                <div>TIME</div>
+                <div>時間</div>
               </button>
             </div>
           </div>
@@ -98,7 +98,7 @@ export function ArtistPieChart({ artists, totalMs, totalPlays }: ArtistPieChartP
                 {data.map((entry, index) => (
                   <Cell 
                     key={`cell-${index}`} 
-                    fill={entry.name === 'Others' ? '#71717a' : COLORS[index % COLORS.length]} 
+                    fill={entry.name === 'その他' ? '#71717a' : COLORS[index % COLORS.length]} 
                   />
                 ))}
               </Pie>
@@ -120,7 +120,7 @@ export function ArtistPieChart({ artists, totalMs, totalPlays }: ArtistPieChartP
             <div key={`legend-${index}`} className="flex items-center gap-1.5">
               <div 
                 className="w-3 h-3 rounded-sm shrink-0 shadow-sm" 
-                style={{ backgroundColor: item.name === 'Others' ? '#71717a' : COLORS[index % COLORS.length] }} 
+                style={{ backgroundColor: item.name === 'その他' ? '#71717a' : COLORS[index % COLORS.length] }} 
               />
               <span className="text-[13px] font-medium text-zinc-300">{item.name}</span>
             </div>
