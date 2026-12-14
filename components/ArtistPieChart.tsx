@@ -52,6 +52,11 @@ export function ArtistPieChart({ artists, totalMs, totalPlays }: ArtistPieChartP
         <PieChartIcon className="w-5 h-5 text-pink-500" />
         Artist Share ({mode === 'time' ? 'Time' : 'Plays'})
       </h3>
+      <p className="text-xs text-zinc-500 mb-1" style={{ wordBreak: "keep-all" }}>
+        {mode === 'time'
+          ? '音楽の再生時間（スキップとポッドキャストを除く）'
+          : '音楽の再生回数（スキップを除く）'}
+      </p>
       <div className="flex-1 w-full flex flex-col pt-4">
         {/* Chart Area perfectly mathematically bounded */}
         <div className="relative w-full h-[75%]">

@@ -318,7 +318,7 @@ export function Dashboard() {
             </div>
           </div>
           <div className="lg:col-span-1 flex flex-col gap-4 h-full min-h-[500px]">
-            <ArtistPieChart artists={stats.allArtists} totalMs={stats.totalMsPlayed} totalPlays={stats.totalPlays} />
+            <ArtistPieChart artists={stats.allArtists} totalMs={stats.musicMsPlayed} totalPlays={stats.totalPlays} />
           </div>
         </div>
       </div>

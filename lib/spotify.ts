@@ -231,6 +231,7 @@ export function processSpotifyData(data: SpotifyHistoryItem[]): StatsData {
 
   return {
     totalMsPlayed,
+    musicMsPlayed: allArtists.reduce((sum, a) => sum + a.msPlayed, 0),
     totalHoursPlayed: Math.round(totalMsPlayed / (1000 * 60 * 60)),
     totalPlays,
     topArtistsByTime,
