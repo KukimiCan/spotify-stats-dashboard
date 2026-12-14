@@ -55,8 +55,8 @@ export function ArtistShareChart({ artists, totalMs }: ArtistShareChartProps) {
               cursor={{ fill: 'transparent' }}
               contentStyle={{ backgroundColor: '#18181b', borderColor: '#27272a', borderRadius: '8px', color: '#fff', fontSize: '12px' }}
               itemStyle={{ color: '#fff' }}
-              formatter={(value: any, name: any) => [
-                formatPercentage(value as number), 
+              formatter={(value, name) => [
+                formatPercentage(Number(value)), 
                 name
               ]}
             />

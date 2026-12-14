@@ -49,7 +49,7 @@ export function MediaPieChart({ musicMs, podcastsMs }: MediaPieChartProps) {
             <Tooltip 
               contentStyle={{ backgroundColor: '#18181b', borderColor: '#27272a', borderRadius: '8px', color: '#fff' }}
               itemStyle={{ color: '#fff' }}
-              formatter={(value: any) => [`${value} hours`, 'Time'] as any}
+              formatter={(value) => [`${value} hours`, "Time"]}
             />
             <Legend verticalAlign="bottom" height={36}/>
           </PieChart>

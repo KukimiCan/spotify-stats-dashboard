@@ -25,7 +25,6 @@ export function BarChartRace({ frames }: BarChartRaceProps) {
   const [isPlaying, setIsPlaying] = useState(false);
   // null = アダプティブモード（自動速度調整）, 数値 = マニュアル固定速度
   const [manualSpeedMs, setManualSpeedMs] = useState<number | null>(null);
-  const BASE_SPEED = 300; // アダプティブモードの基準速度（ms）
 
   // 全フレームを通して登場するすべての要素をユニークなリストとして抽出
   const allRacedItems = useMemo(() => {
@@ -117,7 +116,6 @@ export function BarChartRace({ frames }: BarChartRaceProps) {
     setCurrentFrameIdx(stableStartIdx);
     setIsPlaying(false);
     setPrevValues(new Map());
-  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [frames, stableStartIdx]);
 
   // 再生ループ

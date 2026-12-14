@@ -6,9 +6,8 @@ import {
   Pie,
   Cell,
   Tooltip,
-  ResponsiveContainer,
-  Legend
-} from 'recharts';
+  ResponsiveContainer
+} from "recharts";
 import { PieChart as PieChartIcon } from 'lucide-react';
 
 interface ArtistPieChartProps {
@@ -101,8 +100,8 @@ export function ArtistPieChart({ artists, totalMs, totalPlays }: ArtistPieChartP
               <Tooltip 
                 contentStyle={{ backgroundColor: '#18181b', borderColor: '#27272a', borderRadius: '8px', color: '#fff', fontSize: '12px' }}
                 itemStyle={{ color: '#fff' }}
-                formatter={(value: any, name: any) => [
-                  formatPercentage(value as number), 
+                formatter={(value, name) => [
+                  formatPercentage(Number(value)), 
                   name
                 ]}
               />

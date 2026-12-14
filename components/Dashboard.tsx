@@ -330,7 +330,7 @@ export function Dashboard() {
         onClose={() => setActiveModal(null)} 
         title="All Discovered Artists"
       >
-        <p className="text-zinc-400 mb-6 text-sm">Every single artist you've ever listened to, sorted by play time.</p>
+        <p className="text-zinc-400 mb-6 text-sm">Every single artist you&apos;ve ever listened to, sorted by play time.</p>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           {stats.allArtists.map((artist, i) => (
             <div key={`${artist.name}-${i}`} className="flex justify-between items-center p-3 bg-zinc-800/50 rounded-lg border border-zinc-700/30">
@@ -359,7 +359,7 @@ export function Dashboard() {
         onClose={() => setActiveModal(null)} 
         title="Your One-Hit Wonders"
       >
-        <p className="text-zinc-400 mb-6 text-sm">Artists you've listened to for at least 30 seconds, but exactly one time. True exploration!</p>
+        <p className="text-zinc-400 mb-6 text-sm">Artists you&apos;ve listened to for at least 30 seconds, but exactly one time. True exploration!</p>
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
           {stats.oneHitWonders.map((artist, i) => (
             <div key={`${artist.name}-${i}`} className="flex items-center p-3 bg-zinc-800/50 rounded-lg border border-zinc-700/50">
