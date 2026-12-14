@@ -139,7 +139,7 @@ export function Dashboard() {
             <li>ページ下部の<strong>「データのダウンロード」</strong>セクションへ移動します。</li>
             <li><strong>「拡張ストリーミング履歴 (Extended streaming history)」</strong>にチェックを入れます。<br/><span className="text-zinc-500 ml-5">※重要：過去1年分だけでなく、Spotify利用開始からの全履歴が含まれるこちらを選択してください！</span></li>
             <li>リクエストを送信すると、準備ができ次第SpotifyからZIPファイルがメールで届きます（数日かかる場合があります）。</li>
-            <li>ZIPを解凍し、中に入っている <code>StreamingHistory_audio_*.json</code> などのファイルを上の点線枠にドロップしてください！</li>
+            <li>ZIPを解凍し、中に入っている <code>Streaming_History_Audio_*.json</code> などのファイルを上の点線枠にドロップしてください！</li>
           </ol>
           <div className="mt-6 p-4 bg-zinc-800/50 rounded-lg border border-zinc-700/50 text-xs text-zinc-500">
             <strong>プライバシーに関する安全性:</strong> このアプリは完全にブラウザ上（あなたの端末内）でのみ動作する仕組みになっています。アップロードした履歴データが外部のサーバーに送信されたり、データベースに保存されることは<strong>一切ありません</strong>。安心してご利用ください。
